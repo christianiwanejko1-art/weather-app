@@ -1,43 +1,54 @@
-async function getWeather(location, unitGroup) {
-  const safeLocation = encodeURIComponent(location);
-
-  const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${safeLocation}?unitGroup=${unitGroup}&key=GT6W63DUF3XNN59F5NTTDQZLM&contentType=json`;
-
-  const response = await fetch(url);
-
-  // If server returns HTML/text error, don't try to JSON parse it
-  if (!response.ok) {
-    const msg = await response.text();
-    throw new Error(`API error (${response.status}): ${msg}`);
-  }
-
-  const data = await response.json();
-
-  return {
-    address: data.address,
-    temp: data.currentConditions?.temp,
-    timezone: data.timezone,
-    description: data.description,
-  };
-}
-
-async function main(location, unitGroup) {
+async function fetchWeatherData(location, unitGroup){
+  const apiKey = 'GT6W63DUF3XNN59F5NTTDQZLM';
+  const baseUrl = 'https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/';
+  const url = `${baseUrl}${encodeURIComponent(location)}?unitGroup=${unitGroup}&key=${apiKey}&contentType=json`;
   try {
-    const weather = await getWeather(location, unitGroup);
-    console.log(weather);
-  } catch (err) {
-    console.error(err.message);
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`)
+    }
+    const weatherData = await response.json();
+    const obj = {
+      'location':weatherData.address,
+      'temp':weatherData.currentConditions.temp,
+      'timezone':weatherData.timezone,
+      'conditions':weatherData.currentConditions.conditions,
+      'feelslike':weatherData.currentConditions.feelslike,
+      'humidity':weatherData.currentConditions.humidity,
+      'unit group':unitGroup
+    }
+    return obj
+  } catch (error) {
+    console.error('Error fetching the weather data:', error);
   }
 }
 
-const weatherForm = document.getElementById("weatherForm");
+const location1 = document.getElementById('location');
+const temp = document.getElementById('temp');
+const conditions = document.getElementById('conditions');
+const feelslike = document.getElementById('feelslike');
+const humidity = document.getElementById('humidity');
 
-weatherForm.addEventListener("submit", (e) => {
-  e.preventDefault();
+/* Update weather */
+async function updateWetherInitial(){
+  const tempObj = await fetchWeatherData('London','uk')
+  location1.textContent = tempObj['location']
+  temp.textContent = `${tempObj['temp']}°C`;
+  conditions.textContent = tempObj['conditions']
+  feelslike.textContent = `Feels like: ${tempObj['feelslike']}°C`
+  humidity.textContent = `Humidity: ${tempObj['humidity']}%`
+}
+updateWetherInitial()
 
-  const formData = new FormData(weatherForm);
-  const location = formData.get("location");
-  const unitGroup = formData.get("country"); // consider renaming this field to "unitGroup"
+const form1 = document.getElementById('mainForm');
 
-  main(location, unitGroup);
-});
+form1.addEventListener('submit', (e) => {
+  e.preventDefault()
+
+  const formData = new FormData(form1);
+  const location = formData.get('location');
+  const selectedValue = formData.get('options');
+  fetchWeatherData(location, selectedValue);
+})
+
+

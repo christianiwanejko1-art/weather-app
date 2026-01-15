@@ -5,22 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather App</title>
     <link rel="stylesheet" type="text/css" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
-<form id="weatherForm">
-  <input id="location" name="location" type="text" placeholder="Nottingham" required />
-
-  <select id="country" name="country" required>
-    <option value="">Choose units…</option>
-    <option value="uk">UK</option>
-    <option value="metric">Metric</option>
-    <option value="us">US</option>
-    <option value="base">Base</option>
-  </select>
-
-  <button type="submit">Get Weather</button>
-</form>
-
-    <script src="script.js" defer></script>
+  <!-- <form id="form">
+    <label for="location">Location</label>
+    <input type="text" name="location">
+    <label for="options">Unit Group</label>
+    <select name="options">
+      <option value="uk" id="uk">UK</option>
+      <option value="metric" id="metric">Metric</option>
+      <option value="us" id="us">US</option>
+      <option value="base" id="base">Base</option>
+    </select>
+    <input type="submit">
+  </form> -->
+  <div id="main">
+    <div id="nav">
+      <form id="mainForm">
+        <label for="search"></label>
+        <input type="text" id="search">
+        <input type="submit" value="Search location">
+      </form>
+    </div>
+    <div id="weatherContainer">
+      <p id="conditions">Few clouds</p>
+      <h1 id="location">London</h1>
+      <div id="locationTemp">
+        <h1 id="temp">8&deg;C</h1>
+        <div id="locationStats">
+          <p id="feelslike">Feels like: 19</p>
+          <p id="humidity">Humidity: 74%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js" defer></script>
 </body>
 </html>
