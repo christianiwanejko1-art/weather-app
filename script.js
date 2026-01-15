@@ -1,3 +1,11 @@
+
+const location1 = document.getElementById('location');
+const temp = document.getElementById('temp');
+const conditions = document.getElementById('conditions');
+const feelslike = document.getElementById('feelslike');
+const humidity = document.getElementById('humidity');
+
+
 async function fetchWeatherData(location, unitGroup){
   const apiKey = 'GT6W63DUF3XNN59F5NTTDQZLM';
   const baseUrl = 'https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/';
@@ -23,22 +31,16 @@ async function fetchWeatherData(location, unitGroup){
   }
 }
 
-const location1 = document.getElementById('location');
-const temp = document.getElementById('temp');
-const conditions = document.getElementById('conditions');
-const feelslike = document.getElementById('feelslike');
-const humidity = document.getElementById('humidity');
-
 /* Update weather */
-async function updateWetherInitial(){
-  const tempObj = await fetchWeatherData('London','uk')
-  location1.textContent = tempObj['location']
+async function updateWetherInitial(location){
+  const tempObj = await fetchWeatherData(location,'uk')
+  location1.textContent = tempObj['location'].charAt(0).toUpperCase() + tempObj['location'].slice(1);
   temp.textContent = `${tempObj['temp']}°C`;
   conditions.textContent = tempObj['conditions']
   feelslike.textContent = `Feels like: ${tempObj['feelslike']}°C`
   humidity.textContent = `Humidity: ${tempObj['humidity']}%`
 }
-updateWetherInitial()
+updateWetherInitial('London')
 
 const form1 = document.getElementById('mainForm');
 
@@ -46,9 +48,9 @@ form1.addEventListener('submit', (e) => {
   e.preventDefault()
 
   const formData = new FormData(form1);
-  const location = formData.get('location');
-  const selectedValue = formData.get('options');
-  fetchWeatherData(location, selectedValue);
+  const search = formData.get('search');
+  console.log(search)
+  updateWetherInitial(search);
 })
 
 
