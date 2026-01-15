@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body>
+<form id="weatherForm">
+  <input id="location" name="location" type="text" placeholder="Nottingham" required />
+
+  <select id="country" name="country" required>
+    <option value="">Choose units…</option>
+    <option value="uk">UK</option>
+    <option value="metric">Metric</option>
+    <option value="us">US</option>
+    <option value="base">Base</option>
+  </select>
+
+  <button type="submit">Get Weather</button>
+</form>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
